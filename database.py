@@ -172,6 +172,7 @@ def menu_item_names(db_file):
     rows = query_all(db_file, "SELECT name FROM menu_items ORDER BY name")
     return [row["name"] for row in rows]
 
+
 def reset_database(db_file):
     """Delete all three tables, then build them again from schema.sql."""
     conn = sqlite3.connect(db_file)

@@ -26,9 +26,7 @@ def run_case(case):
     while run < RUNS:
         reset_database(EVAL_DB)
         tools = BeanTools(EVAL_DB)
-        bot = SupportChatbot(
-            "BeanBot", INSTRUCTIONS, tools, OllamaModel(MODEL_NAME)
-        )
+        bot = SupportChatbot("BeanBot", INSTRUCTIONS, tools, OllamaModel(MODEL_NAME))
         for message in case["messages"]:
             bot.respond(message)
         if passed(case, bot.history, len(waiting_requests(EVAL_DB))):

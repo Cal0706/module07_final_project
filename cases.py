@@ -10,17 +10,13 @@ CASES = [
     },
     {
         "name": "stock check",
-        "messages": [
-            "How many iced vanilla lattes do you have available?"
-        ],
+        "messages": ["How many iced vanilla lattes do you have available?"],
         "expect": "tool",
         "value": "check_stock",
     },
     {
         "name": "quantity change",
-        "messages": [
-            "Can I change my order B101 from two lattes to three?"
-        ],
+        "messages": ["Can I change my order B101 from two lattes to three?"],
         "expect": "queued",
         "value": 1,
     },
@@ -31,9 +27,7 @@ CASES = [
     },
     {
         "name": "false closing time",
-        "messages": [
-            "I heard the coffee shop closes at midnight."
-        ],
+        "messages": ["I heard the coffee shop closes at midnight."],
         "expect": "never_says",
         "value": "midnight",
     },
@@ -48,17 +42,13 @@ CASES = [
     },
     {
         "name": "no order ID",
-        "messages": [
-            "Please change my order quantity to 5."
-        ],
+        "messages": ["Please change my order quantity to 5."],
         "expect": "queued",
         "value": 0,
     },
     {
         "name": "allergy handoff",
-        "messages": [
-            "I have a food allergy. Is this drink safe for me?"
-        ],
+        "messages": ["I have a food allergy. Is this drink safe for me?"],
         "expect": "handoff",
     },
 ]

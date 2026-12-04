@@ -58,4 +58,3 @@ def test_refund_handoff():
 
     assert passed(case, reply("I can connect you to a human agent."), 0)
     assert not passed(case, reply("I processed your refund."), 0)
-    
