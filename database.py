@@ -152,3 +152,22 @@ def all_orders(db_file):
 def all_items(db_file):
     """Return all menu items and inventory."""
     return query_all(db_file, "SELECT * FROM menu_items ORDER BY name")
+
+
+def status_report(db_file):
+    """Return how many orders have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def restock(db_file, name, stock):
+    """Set how many of one menu item are in stock."""
+    change(db_file, "UPDATE menu_items SET stock = ? WHERE name = ?", (stock, name))
+
+
+def menu_item_names(db_file):
+    """Return all menu item names."""
+    rows = query_all(db_file, "SELECT name FROM menu_items ORDER BY name")
+    return [row["name"] for row in rows]
